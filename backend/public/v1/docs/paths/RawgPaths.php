@@ -64,7 +64,7 @@ class RawgPaths
             ),
             new OA\Response(
                 response: 503,
-                description: 'RAWG is not available (timeout, no connection, rejected key or rate limit)',
+                description: 'RAWG is not available (timeout, no connection, rejected key, rate limit, or no API key configured)',
                 content: new OA\JsonContent(ref: '#/components/schemas/Error')
             )
         ]
@@ -108,7 +108,7 @@ class RawgPaths
             ),
             new OA\Response(
                 response: 503,
-                description: 'RAWG is not available (timeout, no connection, rejected key or rate limit)',
+                description: 'RAWG is not available (timeout, no connection, rejected key, rate limit, or no API key configured)',
                 content: new OA\JsonContent(ref: '#/components/schemas/Error')
             )
         ]

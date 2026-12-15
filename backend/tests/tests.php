@@ -23,6 +23,7 @@ if (!$is_cli) {
     echo '<pre style="font-family:monospace">';
 }
 
+/** Prints a heading and the data (print_r) so the output is easy to read. */
 function show($label, $data)
 {
     global $nl;

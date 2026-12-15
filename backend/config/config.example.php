@@ -11,26 +11,31 @@ class Config
 {
     /* ---------------- Database ---------------- */
 
+    /** Name of the MySQL database (created by game_collection_manager.sql). */
     public static function DB_NAME()
     {
         return Config::get_env("DB_NAME", "gamevault");
     }
 
+    /** MySQL port (XAMPP default: 3306). */
     public static function DB_PORT()
     {
         return Config::get_env("DB_PORT", 3306);
     }
 
+    /** MySQL user name. */
     public static function DB_USER()
     {
         return Config::get_env("DB_USER", "root");
     }
 
+    /** MySQL password (empty by default in XAMPP). */
     public static function DB_PASSWORD()
     {
         return Config::get_env("DB_PASSWORD", "");
     }
 
+    /** Address of the MySQL server. */
     public static function DB_HOST()
     {
         return Config::get_env("DB_HOST", "127.0.0.1");
@@ -58,6 +63,7 @@ class Config
         return Config::get_env("RAWG_API_KEY", "YOUR_RAWG_API_KEY");
     }
 
+    /** Base address of the RAWG API. */
     public static function RAWG_BASE_URL()
     {
         return Config::get_env("RAWG_BASE_URL", "https://api.rawg.io/api");
@@ -75,6 +81,14 @@ class Config
         return (int) Config::get_env("RAWG_CONNECT_TIMEOUT", 3);
     }
 
+    /* ---------------- Logs ---------------- */
+
+    /** Time zone used for the times in logs/info.log and logs/error.log. */
+    public static function TIMEZONE()
+    {
+        return Config::get_env("TIMEZONE", "Europe/Sarajevo");
+    }
+
     /* ---------------- HTTP ---------------- */
 
     /** Origin allowed to call the API from a browser (CORS). */
@@ -83,6 +97,7 @@ class Config
         return Config::get_env("CORS_ORIGIN", "*");
     }
 
+    /** The environment variable $name if it is set (e.g. on the hosting server), otherwise $default. */
     public static function get_env($name, $default)
     {
         $value = getenv($name);

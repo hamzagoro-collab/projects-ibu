@@ -12,6 +12,7 @@ class BaseDao
     private $table_name;
     private $primary_key;
 
+    /** Remembers the table and its key column and opens the PDO connection with the settings from config.php. */
     public function __construct($table_name, $primary_key = "id")
     {
         $this->table_name = $table_name;
@@ -39,6 +40,7 @@ class BaseDao
         return $this->primary_key;
     }
 
+    /** Runs a prepared SELECT with bound parameters and returns all rows as arrays. */
     protected function query($query, $params)
     {
         $stmt = $this->connection->prepare($query);
@@ -46,6 +48,7 @@ class BaseDao
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /** Like query(), but returns only the first row (or false when there is none). */
     protected function query_unique($query, $params)
     {
         $results = $this->query($query, $params);
@@ -120,11 +123,13 @@ class BaseDao
         $stmt->execute();
     }
 
+    /** Every row of the table. */
     public function get_all()
     {
         return $this->query('SELECT * FROM ' . $this->table_name, []);
     }
 
+    /** One row by its primary key, or false. */
     public function get_by_id($id)
     {
         return $this->query_unique(

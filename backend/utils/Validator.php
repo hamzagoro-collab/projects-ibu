@@ -51,6 +51,7 @@ class Validator
         return $number;
     }
 
+    /** The value must be one of the allowed strings (e.g. a status or a role). */
     public static function one_of($value, string $field, array $allowed): void
     {
         if (!is_string($value) || !in_array($value, $allowed, true)) {
@@ -58,6 +59,7 @@ class Validator
         }
     }
 
+    /** A valid email address (PHP's FILTER_VALIDATE_EMAIL). */
     public static function email($value, string $field = 'email'): void
     {
         if (!is_string($value) || filter_var(trim($value), FILTER_VALIDATE_EMAIL) === false) {

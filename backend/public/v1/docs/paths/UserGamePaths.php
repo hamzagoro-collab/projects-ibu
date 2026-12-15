@@ -5,7 +5,7 @@ use OpenApi\Attributes as OA;
 /*
  * OpenAPI documentation of rest/routes/UserGameRoutes.php.
  * swagger-php reads the #[OA\...] attributes; the methods are empty, they only carry the documentation.
- * Keep it in sync with the routes: one method per endpoint.
+ * 
  */
 class UserGamePaths
 {

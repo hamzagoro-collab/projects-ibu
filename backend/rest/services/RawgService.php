@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../utils/exceptions.php';
 require_once __DIR__ . '/../../utils/Validator.php';
 require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../utils/Logger.php';
 
 /**
  * Client of the external RAWG Video Games Database (https://rawg.io/apidocs).
@@ -12,7 +13,8 @@ require_once __DIR__ . '/../../config/config.php';
  *   RAWG cannot block our API.
  * - Errors become: 400 bad input, 404 unknown game, 503 RAWG not available
  *   (timeout, no connection, rejected key, rate limit, bad answer).
- *   The technical reason is written to the server log, not sent to the client.
+ *   The technical reason is written to logs/error.log, not sent to the client.
+ * - Every call is written to logs/info.log (path, HTTP status, time).
  */
 class RawgService
 {
@@ -73,12 +75,14 @@ class RawgService
     {
         $key = Config::RAWG_API_KEY();
         if ($key === '' || $key === 'YOUR_RAWG_API_KEY') {
-            // our own configuration problem: a plain 500, details only in the log
-            throw new RuntimeException('RAWG_API_KEY is not set in backend/config/config.php.');
+            // our own configuration problem: the app keeps working, the feature just says it is unavailable
+            Logger::error('RAWG_API_KEY is not set in backend/config/config.php');
+            throw new ServiceUnavailableException('Game discovery is not configured on this server yet.');
         }
         $params['key'] = $key;
         $url = rtrim(Config::RAWG_BASE_URL(), '/') . $path . '?' . http_build_query($params);
 
+        $started = microtime(true);
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
@@ -91,13 +95,16 @@ class RawgService
         $errno = curl_errno($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
+        $ms = (int) round((microtime(true) - $started) * 1000);
+        // The URL in the log has no API key: only the path
+        Logger::info("RAWG GET $path status=$status {$ms}ms");
 
         if ($errno === CURLE_OPERATION_TIMEDOUT) {
-            error_log("RAWG timeout after " . Config::RAWG_TIMEOUT() . " s: $path");
+            Logger::error("RAWG timeout after " . Config::RAWG_TIMEOUT() . " s: $path");
             throw new ServiceUnavailableException('The RAWG games service did not answer in time. Please try again.');
         }
         if ($errno !== 0 || $body === false) {
-            error_log("RAWG connection error (cURL $errno): $path");
+            Logger::error("RAWG connection error (cURL $errno): $path");
             throw new ServiceUnavailableException('The RAWG games service is not available.');
         }
         if ($status === 404) {
@@ -105,13 +112,13 @@ class RawgService
         }
         if ($status < 200 || $status >= 300) {
             // 401/403 = our key was rejected, 429 = rate limit, 5xx = RAWG itself is broken
-            error_log("RAWG answered HTTP $status: $path");
+            Logger::error("RAWG answered HTTP $status: $path");
             throw new ServiceUnavailableException('The RAWG games service is not available.');
         }
 
         $data = json_decode($body, true);
         if (!is_array($data)) {
-            error_log("RAWG sent invalid JSON: $path");
+            Logger::error("RAWG sent invalid JSON: $path");
             throw new ServiceUnavailableException('The RAWG games service sent an invalid answer.');
         }
         return $data;

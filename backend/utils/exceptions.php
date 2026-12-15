@@ -10,12 +10,14 @@ class HttpException extends Exception
 {
     private int $status;
 
+    /** $message is shown to the client, $status becomes the HTTP status code. */
     public function __construct(string $message, int $status = 400)
     {
         parent::__construct($message, $status);
         $this->status = $status;
     }
 
+    /** The HTTP status code ErrorMiddleware answers with. */
     public function get_status(): int
     {
         return $this->status;

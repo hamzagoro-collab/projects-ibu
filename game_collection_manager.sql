@@ -13,6 +13,7 @@ CREATE TABLE users (
  username VARCHAR(50) NOT NULL UNIQUE,
  email VARCHAR(120) NOT NULL UNIQUE,
  password_hash VARCHAR(255) NOT NULL,
+ role ENUM('user','admin') NOT NULL DEFAULT 'user',
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -55,10 +56,10 @@ CREATE TABLE user_games (
  FOREIGN KEY (platform_id) REFERENCES platforms(platform_id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Demo-only accounts. Replace with real password_hash() output before production.
-INSERT INTO users(username,email,password_hash) VALUES
-('playerone','player1@example.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.'),
-('player2','player2@example.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.');
+-- Demo accounts, both with the password: password123
+INSERT INTO users(username,email,password_hash,role) VALUES
+('playerone','player1@example.com','$2y$10$io0VcGntSfyTNh99BTRAruX2UiKI.J8PLDstGY8LRIRo2L21SytR2','admin'),
+('player2','player2@example.com','$2y$10$io0VcGntSfyTNh99BTRAruX2UiKI.J8PLDstGY8LRIRo2L21SytR2','user');
 
 INSERT INTO genres(name,description) VALUES
 ('2D Fighter','Two-dimensional fighting games'),

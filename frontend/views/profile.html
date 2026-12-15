@@ -9,10 +9,10 @@
 
   <div class="profile-layout">
     <div class="panel profile-card">
-      <div class="profile-avatar">P</div>
-      <h2>Player One</h2>
-      <p>Game enthusiast · Member since today</p>
-      <span class="profile-badge">✦ Free account</span>
+      <div class="profile-avatar" data-bind="initial">?</div>
+      <h2 data-bind="username"></h2>
+      <p data-bind="member-since"></p>
+      <span class="profile-badge" data-bind="role"></span>
       <div style="margin-top:22px">
         <div class="stat-card">
           <div class="stat-top"><span>Games collected</span><span class="stat-icon">▦</span></div>
@@ -23,21 +23,22 @@
     </div>
     <div class="panel">
       <h2>Account overview</h2>
-      <form id="profile-form">
-        <label>Username<input type="text" id="profile-username" name="username" value="playerone" required maxlength="50"></label>
-        <label>Email address<input type="email" id="profile-email" name="email" value="player1@example.com" required></label>
+      <form id="profile-form" novalidate>
+        <label>Username<input type="text" id="profile-username" name="username" required minlength="3" maxlength="50" pattern="[A-Za-z0-9_]+"></label>
+        <label>Email address<input type="email" id="profile-email" name="email" required maxlength="120"></label>
         <div class="form-row">
-          <label>New password<input type="password" id="profile-password" name="password" minlength="6" placeholder="Leave blank to keep current"></label>
-          <label>Confirm new password<input type="password" id="profile-confirm" name="confirm-password" minlength="6"></label>
+          <label>New password<input type="password" id="profile-password" name="password" minlength="8" maxlength="72" placeholder="Leave blank to keep current" autocomplete="new-password"></label>
+          <label>Confirm new password<input type="password" id="profile-confirm" name="confirm-password" minlength="8" maxlength="72" autocomplete="new-password"></label>
         </div>
+        <p class="form-error hidden" role="alert"></p>
         <button class="primary-button" type="submit">Save changes</button>
       </form>
-      <div class="api-note">
-        <span class="spark">ⓘ</span>
+      <div class="danger-zone">
         <div>
-          <strong>Prototype account</strong>
-          <p>Profile details are sample content. Saving will be connected to the backend in a later milestone.</p>
+          <strong>Delete account</strong>
+          <p>Removes your account and your whole collection.</p>
         </div>
+        <button class="secondary-button danger" type="button" id="delete-account-btn">Delete account</button>
       </div>
     </div>
   </div>

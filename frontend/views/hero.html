@@ -11,11 +11,13 @@
       <li>✔ Track Playing, Completed and Want to play</li>
       <li>✔ Keep a wishlist of your next adventures</li>
       <li>✔ Rate the games you love</li>
+      <li>✔ Discover new games with data from RAWG</li>
     </ul>
+    <!-- data-when="out": shown to visitors, data-when="in": shown to logged-in users (index.js renderHero) -->
     <div class="hero-actions">
-      <a class="primary-button" href="#register-main">Get started</a>
-      <a class="secondary-button" href="#login-main">Log in</a>
-      <a class="quiet-link" href="#dashboard-main">Open the demo →</a>
+      <a class="primary-button" href="#register-main" data-when="out">Get started</a>
+      <a class="secondary-button" href="#login-main" data-when="out">Log in</a>
+      <a class="primary-button hidden" href="#dashboard-main" data-when="in">Open your library →</a>
     </div>
   </div>
   <div class="hero-pros-section">

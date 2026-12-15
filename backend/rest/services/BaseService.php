@@ -15,8 +15,10 @@ class BaseService
     /** Columns a client may write. Everything else in a request body is ignored. */
     protected array $fields = [];
 
+    /** $dao is the entity's DAO, $entity_name is used in messages ("Genre not found."). */
     public function __construct(protected BaseDao $dao, protected string $entity_name) {}
 
+    /** Every row of the entity. */
     public function get_all(): array
     {
         return $this->dao->get_all();
@@ -32,6 +34,7 @@ class BaseService
         return $row;
     }
 
+    /** Keeps only allowed fields, validates them, inserts the row and returns it as stored. */
     public function add(array $data): array
     {
         $data = $this->allowed($data);
@@ -50,6 +53,7 @@ class BaseService
         return $this->get_by_id($id);
     }
 
+    /** 404 if the row does not exist, otherwise deletes it. */
     public function delete($id): void
     {
         $this->get_by_id($id);
