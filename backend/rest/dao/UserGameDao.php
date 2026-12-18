@@ -22,6 +22,7 @@ class UserGameDao extends BaseDao
          LEFT JOIN genres ge ON ge.genre_id = g.genre_id
          INNER JOIN platforms p ON p.platform_id = ug.platform_id';
 
+    /** Works with the "user_games" table, primary key user_game_id. */
     public function __construct()
     {
         $this->table_name = "user_games";
@@ -65,6 +66,7 @@ class UserGameDao extends BaseDao
         );
     }
 
+    /** The user's entries with status 'Want to play'. */
     public function get_wishlist_for_user($user_id)
     {
         return $this->get_by_status($user_id, 'Want to play');
@@ -116,21 +118,25 @@ class UserGameDao extends BaseDao
         );
     }
 
+    /** Inserts a collection entry. */
     public function add_to_collection($params)
     {
         return $this->add($params);
     }
 
+    /** Changes only the status of one entry. */
     public function set_status($user_game_id, $status)
     {
         return $this->update(['status' => $status], $user_game_id);
     }
 
+    /** Changes only the rating of one entry. */
     public function set_rating($user_game_id, $rating)
     {
         return $this->update(['rating' => $rating], $user_game_id);
     }
 
+    /** Deletes one collection entry. */
     public function remove_from_collection($user_game_id)
     {
         $this->delete($user_game_id);

@@ -2,16 +2,19 @@
 
 require_once __DIR__ . "/BaseDao.php";
 
+/** Data access for the "genres" table. */
 class GenreDao extends BaseDao
 {
     protected $table_name;
 
+    /** Works with the "genres" table, primary key genre_id. */
     public function __construct()
     {
         $this->table_name = "genres";
         parent::__construct($this->table_name, "genre_id");
     }
 
+    /** The genre with exactly this name, or false (used for the "unique name" rule). */
     public function get_genre_by_name($name)
     {
         return $this->query_unique(

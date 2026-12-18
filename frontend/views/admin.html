@@ -2,15 +2,15 @@
   <div class="page-heading">
     <div>
       <div class="eyebrow">ADMINISTRATION</div>
-      <h1>Admin dashboard</h1>
-      <p>Simulated user management for the prototype.</p>
+      <h1>Admin panel</h1>
+      <p>Manage user accounts, genres and platforms. Games are managed on the catalog page.</p>
     </div>
-    <a class="secondary-button" href="#dashboard-main">← Back to the app</a>
+    <a class="secondary-button" href="#catalog-main">Manage games →</a>
   </div>
 
-  <section class="stats-grid admin-stats">
+  <section class="stats-grid">
     <div class="stat-card">
-      <div class="stat-top"><span>Total users</span><span class="stat-icon">◉</span></div>
+      <div class="stat-top"><span>Users</span><span class="stat-icon">◉</span></div>
       <div class="stat-value" data-bind="user-count">0</div>
       <div class="stat-note">Registered accounts</div>
     </div>
@@ -19,21 +19,61 @@
       <div class="stat-value" data-bind="catalog-count">0</div>
       <div class="stat-note">Shared by all users</div>
     </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Genres</span><span class="stat-icon">◆</span></div>
+      <div class="stat-value" data-bind="genre-count">0</div>
+      <div class="stat-note">Ways to group games</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Platforms</span><span class="stat-icon">▣</span></div>
+      <div class="stat-value" data-bind="platform-count">0</div>
+      <div class="stat-note">Where games are played</div>
+    </div>
   </section>
 
-  <div class="panel">
-    <h2>User management</h2>
-    <form id="user-search-form" class="admin-search">
-      <label>Username<input type="text" id="search-username" placeholder="e.g. playerone" required></label>
-      <button class="primary-button" type="submit">Search</button>
-    </form>
-    <div id="user-result" class="admin-result" style="display:none;">
-      <div class="detail-row"><span>Username</span><strong id="result-username"></strong></div>
-      <div class="detail-row"><span>Email</span><strong id="result-email"></strong></div>
-      <div class="admin-actions">
-        <button class="secondary-button" id="clear-collection-btn" type="button">Clear collection</button>
-        <button class="secondary-button danger" id="delete-account-btn" type="button">Delete account</button>
-      </div>
+  <!-- Tabs: admin.js shows the panel whose data-panel matches the clicked data-tab -->
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="users">Users</button>
+    <button type="button" class="tab" data-tab="genres">Genres</button>
+    <button type="button" class="tab" data-tab="platforms">Platforms</button>
+  </div>
+
+  <div class="panel" data-panel="users">
+    <div class="section-head">
+      <h2>User accounts</h2>
+      <button type="button" class="primary-button" id="new-user-btn">＋ New user</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="users-table">
+        <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel hidden" data-panel="genres">
+    <div class="section-head">
+      <h2>Genres</h2>
+      <button type="button" class="primary-button" id="new-genre-btn">＋ New genre</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="genres-table">
+        <thead><tr><th>Name</th><th>Description</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel hidden" data-panel="platforms">
+    <div class="section-head">
+      <h2>Platforms</h2>
+      <button type="button" class="primary-button" id="new-platform-btn">＋ New platform</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="platforms-table">
+        <thead><tr><th>Name</th><th>Description</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
     </div>
   </div>
 </div>

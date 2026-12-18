@@ -1,0 +1,21 @@
+<div class="view">
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">SHARED BY ALL PLAYERS</div>
+      <h1>Game catalog</h1>
+      <p>Every game you can add to your collection. Admins keep the catalog up to date.</p>
+    </div>
+    <!-- data-role="admin": only administrators see this button -->
+    <button class="primary-button hidden" data-role="admin" id="new-game-btn">＋ New game</button>
+  </div>
+
+  <div class="toolbar">
+    <select class="filter-select" id="genre-filter" aria-label="Filter by genre">
+      <option value="">All genres</option>
+    </select>
+    <span class="toolbar-spacer"></span>
+    <span class="muted" data-bind="shown-count">0 games</span>
+  </div>
+
+  <div class="game-grid library-grid" id="catalog-games"></div>
+</div>

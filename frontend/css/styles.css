@@ -1430,3 +1430,250 @@ a.text-button {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* 14. CONNECTED APP (Milestone 4): card buttons, forms, tables, tabs, discover */
+
+/* Buttons inside game cards and table rows */
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.card-button {
+    border: 1px solid #303c50;
+    background: #1a2333;
+    color: #d6def0;
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.card-button:hover {
+    border-color: #9d86f5;
+}
+
+.card-button.danger {
+    color: var(--red);
+    border-color: #4a2a33;
+}
+
+/* ★★★☆☆ */
+.rating {
+    color: var(--orange);
+    letter-spacing: 1px;
+}
+
+/* Covers that are real images (games imported from RAWG) */
+.game-cover.has-image {
+    background-size: cover;
+    background-position: center;
+}
+
+.game-cover.has-image::before,
+.game-cover.has-image::after {
+    display: none;
+}
+
+.game-cover.has-image .cover-label {
+    text-shadow: 0 1px 6px #000c;
+}
+
+.game-platforms {
+    color: var(--muted);
+    font-size: 10px;
+    margin: 4px 0 6px;
+    line-height: 1.4;
+}
+
+.metacritic {
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* Forms: textareas, help text and error messages */
+form textarea {
+    width: 100%;
+    border: 1px solid #303c50;
+    background: #0f1621;
+    color: #eef3fb;
+    border-radius: 9px;
+    padding: 11px 12px;
+    outline: none;
+    font: inherit;
+    resize: vertical;
+}
+
+form textarea:focus {
+    border-color: #9d86f5;
+}
+
+.field-help {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.form-error {
+    background: #3a1f27;
+    border: 1px solid #6b3341;
+    color: #ffc2cc;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12px;
+    margin: 0 0 14px;
+}
+
+.modal {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.toast-error {
+    background: #3a1f27;
+    border-color: #6b3341;
+    color: #ffc2cc;
+}
+
+/* Small round avatar in the top bar links to the profile */
+a.avatar {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Admin panel: tabs and tables */
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin: 20px 0 12px;
+}
+
+.tab {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: var(--text);
+    border-color: var(--purple);
+    background: #221c38;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.data-table th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.data-table td {
+    padding: 10px;
+    border-bottom: 1px solid #202a39;
+    vertical-align: middle;
+}
+
+.data-table small {
+    color: var(--muted);
+}
+
+.table-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.table-actions .card-button {
+    margin-left: 4px;
+}
+
+.role-pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 10px;
+    background: #1d2635;
+    color: #b9c4d6;
+}
+
+.role-pill.role-admin {
+    background: #2b2347;
+    color: #c7b7ff;
+}
+
+/* Discover page */
+.discover-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.discover-form label {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.discover-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.discover-credit {
+    margin-top: 18px;
+}
+
+/* Profile: delete account box */
+.danger-zone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid #4a2a33;
+    border-radius: 12px;
+}
+
+.danger-zone p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 760px) {
+    .discover-form,
+    .danger-zone {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tabs {
+        overflow-x: auto;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

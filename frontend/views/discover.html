@@ -1,0 +1,23 @@
+<div class="view">
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">POWERED BY THE RAWG VIDEO GAMES DATABASE</div>
+      <h1>Discover games</h1>
+      <p>Search over 500,000 games for covers, ratings and platforms, then add them to your collection.</p>
+    </div>
+  </div>
+
+  <form id="discover-form" class="discover-form panel" novalidate>
+    <label>Game title
+      <input type="search" name="search" id="discover-search" required minlength="2" maxlength="100" placeholder="e.g. Hades, Elden Ring, Stardew">
+    </label>
+    <button class="primary-button" type="submit">Search ⌕</button>
+  </form>
+
+  <div class="muted" data-bind="result-info"></div>
+  <div class="game-grid library-grid" id="discover-results"></div>
+  <div class="discover-more hidden" id="discover-more">
+    <button class="secondary-button" type="button" id="discover-next">Load more results</button>
+  </div>
+  <p class="muted discover-credit">Game data and images from <a class="quiet-link" href="https://rawg.io" target="_blank" rel="noopener">RAWG</a>.</p>
+</div>

@@ -16,6 +16,7 @@ class UserGameService extends BaseService
     public const STATUSES = ['Playing', 'Completed', 'Want to play'];
     private const WISHLIST = 'Want to play';
 
+    /** The other DAOs are needed to check that the user, game and platform of an entry exist. */
     public function __construct(
         UserGameDao $dao = new UserGameDao(),
         private UserDao $user_dao = new UserDao(),
@@ -50,6 +51,7 @@ class UserGameService extends BaseService
             : $this->dao->get_collection_for_user($user_id);
     }
 
+    /** One entry with details; 404 if missing, 403 if it belongs to someone else (non-admins). */
     public function get_entry($id, array $actor): array
     {
         $row = $this->dao->get_detail_by_id($id);
@@ -86,11 +88,13 @@ class UserGameService extends BaseService
     /** Adds a catalog game to the actor's collection (status defaults to the wishlist). */
     public function add_entry(array $data, array $actor): array
     {
+        // 1. Required fields; whose collection (admins may pass user_id, everybody else gets their own)
         Validator::required($data, ['game_id', 'platform_id']);
         $user_id = $this->target_user($actor, $data['user_id'] ?? null);
         $game_id = Validator::integer($data['game_id'], 'game_id', 1);
         $platform_id = Validator::integer($data['platform_id'], 'platform_id', 1);
 
+        // 2. The game, platform and user must exist
         $game = $this->game_dao->get_by_id($game_id);
         if (!$game) {
             throw new ValidationException('The selected game does not exist.');
@@ -102,6 +106,7 @@ class UserGameService extends BaseService
             throw new ValidationException('The selected user does not exist.');
         }
 
+        // 3. Status (default: wishlist) and rating must fit together and fit the release date
         $status = $data['status'] ?? self::WISHLIST;
         Validator::one_of($status, 'status', self::STATUSES);
         $rating = $this->rating_or_null($data['rating'] ?? null);
@@ -109,10 +114,12 @@ class UserGameService extends BaseService
         $this->assert_rating_matches_status($status, $rating);
         $this->assert_released_if_played($game, $status);
 
+        // 4. The same game on the same platform only once per user (also a UNIQUE key in the database)
         if ($this->dao->get_entry($user_id, $game_id, $platform_id)) {
             throw new ValidationException("'{$game['title']}' is already in this collection on that platform.");
         }
 
+        // 5. Save it with today's date and return it with game/genre/platform names
         $created = $this->dao->add_to_collection([
             'user_id' => $user_id,
             'game_id' => $game_id,
@@ -133,6 +140,7 @@ class UserGameService extends BaseService
         }
         $this->assert_access($row, $actor);
 
+        // Collect only the fields that were sent and are valid
         $changes = [];
         $status = $row['status'];
 
@@ -168,6 +176,7 @@ class UserGameService extends BaseService
         return $this->dao->get_detail_by_id($id);
     }
 
+    /** Removes an entry; same 404/403 checks as get_entry(). */
     public function delete_entry($id, array $actor): void
     {
         $row = $this->dao->get_by_id($id);
@@ -193,6 +202,7 @@ class UserGameService extends BaseService
         return $requested;
     }
 
+    /** 403 unless the entry is the actor's own or the actor is an admin. */
     private function assert_access(array $row, array $actor): void
     {
         if ($actor['role'] !== Roles::ADMIN && (int) $row['user_id'] !== (int) $actor['user_id']) {

@@ -4,8 +4,10 @@ require_once __DIR__ . '/BaseService.php';
 require_once __DIR__ . '/../../utils/Roles.php';
 require_once __DIR__ . '/../dao/UserDao.php';
 
+/** Business rules for user accounts. */
 class UserService extends BaseService
 {
+    /** Uses the UserDao for the "users" table. */
     public function __construct(UserDao $dao = new UserDao())
     {
         parent::__construct($dao, 'User');
@@ -30,11 +32,13 @@ class UserService extends BaseService
         return $user;
     }
 
+    /** All users, without password hashes. */
     public function get_all(): array
     {
         return array_map([$this, 'without_password'], $this->dao->get_all());
     }
 
+    /** One user without the password hash, or 404. */
     public function get_by_id($id): array
     {
         return $this->without_password(parent::get_by_id($id));
@@ -50,6 +54,7 @@ class UserService extends BaseService
         if ($allow_role) {
             $allowed[] = 'role';
         }
+        // Allowed fields only; without a chosen role every account is a 'user'
         $user = $this->clean($data, $allowed);
         $user['role'] = $user['role'] ?? Roles::USER;
 
@@ -57,6 +62,7 @@ class UserService extends BaseService
         Validator::required($user, ['password']);
         Validator::password($user['password']);           // check BEFORE hashing
 
+        // Only the bcrypt hash is stored, never the password itself; emails are stored in lower case
         $user['password_hash'] = password_hash($user['password'], PASSWORD_BCRYPT);
         unset($user['password']);
         $user['email'] = strtolower($user['email']);
@@ -75,12 +81,14 @@ class UserService extends BaseService
         $this->assert_self_or_admin($actor, (int) $id, 'You can only edit your own account.');
         $is_admin = ($actor['role'] ?? null) === Roles::ADMIN;
 
+        // A regular user may not send a role at all (that would be self-promotion)
         $user = $this->clean($data, ['username', 'email', 'password', 'role']);
         if (array_key_exists('role', $user) && !$is_admin) {
             throw new ForbiddenException('Only an administrator can change roles.');
         }
         $this->validate($user, (int) $id);
 
+        // A new password is optional; when sent it is checked and hashed
         if (array_key_exists('password', $user)) {
             Validator::password($user['password']);
             $user['password_hash'] = password_hash($user['password'], PASSWORD_BCRYPT);
@@ -95,6 +103,7 @@ class UserService extends BaseService
         return $this->get_by_id($id);
     }
 
+    /** Deletes an account: yourself or (admins) anybody, but never the last admin. */
     public function delete($id, ?array $actor = null): void
     {
         $current = parent::get_by_id($id);
@@ -105,6 +114,7 @@ class UserService extends BaseService
         $this->dao->delete($id);
     }
 
+    /** Username 3-50 (letters, digits, _), valid unique email, valid role. */
     protected function validate(array $user, ?int $id = null): void
     {
         Validator::required($user, ['username', 'email']);
@@ -128,6 +138,7 @@ class UserService extends BaseService
         }
     }
 
+    /** 403 unless the actor is the user $id or an admin. */
     private function assert_self_or_admin(?array $actor, int $id, string $message): void
     {
         if ($actor === null || ($actor['role'] !== Roles::ADMIN && (int) $actor['user_id'] !== $id)) {
@@ -135,6 +146,7 @@ class UserService extends BaseService
         }
     }
 
+    /** 400 if only one admin is left (so the app always has an admin). */
     private function assert_not_last_admin(): void
     {
         $admins = array_filter($this->dao->get_all(), fn($u) => $u['role'] === Roles::ADMIN);

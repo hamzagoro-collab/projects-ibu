@@ -9,7 +9,7 @@ use OpenApi\Attributes as OA;
  */
 #[OA\Info(
     title: 'GameVault API',
-    description: 'REST API of GameVault, a video game collection manager. Log in with POST /auth/login, click Authorize and paste the token. Demo accounts: player1@example.com (admin) and player2@example.com (user), password: password.',
+    description: 'REST API of GameVault, a video game collection manager. Log in with POST /auth/login, click Authorize and paste the token. Demo accounts: player1@example.com (admin) and player2@example.com (user), password: password123.',
     version: '1.0',
     contact: new OA\Contact(name: 'GameVault', email: 'gamevault@example.com')
 )]
@@ -47,7 +47,7 @@ use OpenApi\Attributes as OA;
     required: ['email', 'password'],
     properties: [
         new OA\Property(property: 'email', type: 'string', example: 'player1@example.com'),
-        new OA\Property(property: 'password', type: 'string', example: 'password')
+        new OA\Property(property: 'password', type: 'string', example: 'password123')
     ]
 )]
 #[OA\Schema(

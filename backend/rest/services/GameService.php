@@ -9,6 +9,7 @@ class GameService extends BaseService
 {
     protected array $fields = ['title', 'description', 'release_date', 'genre_id', 'cover_url'];
 
+    /** The GenreDao is needed to check that a game's genre exists. */
     public function __construct(GameDao $dao = new GameDao(), private GenreDao $genre_dao = new GenreDao())
     {
         parent::__construct($dao, 'Game');
@@ -20,6 +21,7 @@ class GameService extends BaseService
         return $this->dao->get_all_with_genre();
     }
 
+    /** One game with its genre name, or 404. */
     public function get_by_id($id): array
     {
         $row = $this->dao->get_by_id_with_genre($id);
@@ -57,6 +59,7 @@ class GameService extends BaseService
             }
         }
 
+        // Start with the whole catalog and narrow it down with each filter that was given
         $games = $this->dao->get_all_with_genre();
         if ($search !== null) {
             $ids = array_column($this->dao->search_by_title($search), 'game_id');
@@ -68,6 +71,7 @@ class GameService extends BaseService
         return $games;
     }
 
+    /** Allowed fields; empty optional fields are stored as NULL. */
     protected function allowed(array $data): array
     {
         return $this->empty_to_null(
@@ -76,6 +80,7 @@ class GameService extends BaseService
         );
     }
 
+    /** Rules for a game: title required (1-150, unique), valid date, existing genre, no HTML. */
     protected function validate(array $data, ?int $id = null): void
     {
         Validator::required($data, ['title']);
@@ -100,6 +105,7 @@ class GameService extends BaseService
             Validator::no_html($data['cover_url'], 'cover_url');
         }
 
+        // Titles are unique; when editing, the game itself does not count as a duplicate
         $existing = $this->dao->get_game_by_title($data['title']);
         if ($existing && (int) $existing['game_id'] !== (int) $id) {
             throw new ValidationException("A game titled '{$data['title']}' already exists.");

@@ -13,11 +13,13 @@ abstract class LookupService extends BaseService
     /** Why the row cannot be deleted (it is still in use), or null if it can. */
     abstract protected function delete_blocker($id): ?string;
 
+    /** Allowed fields; an empty description is stored as NULL. */
     protected function allowed(array $data): array
     {
         return $this->empty_to_null(parent::allowed($data), ['description']);
     }
 
+    /** Name required (2-60 characters, unique, no HTML); description optional (max 255). */
     protected function validate(array $data, ?int $id = null): void
     {
         Validator::required($data, ['name']);
@@ -33,6 +35,7 @@ abstract class LookupService extends BaseService
         }
     }
 
+    /** 404 if missing, 400 if still in use, otherwise deletes the row. */
     public function delete($id): void
     {
         $this->get_by_id($id);
@@ -43,6 +46,7 @@ abstract class LookupService extends BaseService
         $this->dao->delete($id);
     }
 
+    /** "genre" / "platform" for messages. */
     protected function entity_name_lower(): string
     {
         return strtolower($this->entity_name);

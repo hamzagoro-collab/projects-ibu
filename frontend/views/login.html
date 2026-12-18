@@ -7,14 +7,14 @@
       <div class="eyebrow">WELCOME BACK</div>
       <h1>Log in to GameVault</h1>
       <p class="auth-description">Pick up where your next adventure begins.</p>
-      <form id="login-form">
-        <label>Email address<input type="email" required name="email" placeholder="you@example.com"></label>
-        <label>Password<input type="password" required name="password" minlength="6" placeholder="At least 6 characters"></label>
+      <form id="login-form" novalidate>
+        <label>Email address<input type="email" required name="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input type="password" required name="password" maxlength="72" autocomplete="current-password" placeholder="Your password"></label>
+        <p class="form-error hidden" role="alert"></p>
         <button class="primary-button full-button" type="submit">Log in <span>→</span></button>
       </form>
       <p class="auth-switch">New to GameVault? <a class="quiet-link" href="#register-main">Create an account</a></p>
-      <p class="auth-disclaimer">Demo only — this form does not create an account or send data.</p>
-      <a class="quiet-link" href="#dashboard-main">← Continue to the demo</a>
+      <a class="quiet-link" href="#hero-main">← Back to start</a>
     </div>
   </div>
 </div>

@@ -7,12 +7,14 @@ class GameDao extends BaseDao
 {
     protected $table_name;
 
+    /** Works with the "games" table, primary key game_id. */
     public function __construct()
     {
         $this->table_name = "games";
         parent::__construct($this->table_name, "game_id");
     }
 
+    /** The game with exactly this title, or false (used for the "unique title" rule). */
     public function get_game_by_title($title)
     {
         return $this->query_unique(
@@ -30,6 +32,7 @@ class GameDao extends BaseDao
         );
     }
 
+    /** All games of one genre, sorted by title. */
     public function get_games_by_genre($genre_id)
     {
         return $this->query(
@@ -72,16 +75,19 @@ class GameDao extends BaseDao
         return (int) $row['total'];
     }
 
+    /** Inserts a game; $params is column => value. */
     public function add_game($params)
     {
         return $this->add($params);
     }
 
+    /** Updates the given columns of one game. */
     public function edit_game($params, $id)
     {
         return $this->update($params, $id);
     }
 
+    /** Deletes a game (its collection entries go too: ON DELETE CASCADE). */
     public function delete_game($id)
     {
         $this->delete($id);
